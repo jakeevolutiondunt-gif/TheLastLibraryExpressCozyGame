@@ -7,6 +7,7 @@ public class OrderSystem : MonoBehaviour
     [SerializeField] private List<BookData> bookCatalog = new List<BookData>();
     [SerializeField] private Transform tableSpawnPoint;
     [SerializeField] private CozyHudUI hudUI;
+    [SerializeField] private CozyAudioManager audioManager;
 
     public BookData ActiveOrder { get; private set; }
     public bool HasActiveOrder => ActiveOrder != null;
@@ -16,6 +17,7 @@ public class OrderSystem : MonoBehaviour
     private void Awake()
     {
         if (hudUI == null) hudUI = FindAnyObjectByType<CozyHudUI>();
+        if (audioManager == null) audioManager = FindAnyObjectByType<CozyAudioManager>();
     }
 
     private void Start()
@@ -32,6 +34,11 @@ public class OrderSystem : MonoBehaviour
         if (HasActiveOrder || bookCatalog.Count == 0) return;
 
         ActiveOrder = bookCatalog[Random.Range(0, bookCatalog.Count)];
+        if (audioManager != null)
+        {
+            audioManager.PlayOrderAccept();
+        }
+
         if (hudUI != null)
         {
             hudUI.SetOrderText(ActiveOrder);
@@ -42,6 +49,11 @@ public class OrderSystem : MonoBehaviour
     public void CompleteDelivery(BookData deliveredBook)
     {
         if (deliveredBook == null) return;
+
+        if (audioManager != null)
+        {
+            audioManager.PlayTubeDeliver();
+        }
 
         if (hudUI != null)
         {

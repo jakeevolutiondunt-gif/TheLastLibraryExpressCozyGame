@@ -919,6 +919,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a1b78515c359db144b38ab0ce5832b25, type: 2}
   tableSpawnPoint: {fileID: 45911844}
   hudUI: {fileID: 872633201}
+  audioManager: {fileID: 757778751}
 --- !u!4 &351222812
 Transform:
   m_ObjectHideFlags: 0
@@ -1036,8 +1037,8 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.5
-  m_Height: 2
+  m_Radius: 0.68
+  m_Height: 2.48
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!33 &372547790
@@ -1057,7 +1058,7 @@ Transform:
   m_GameObject: {fileID: 372547786}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.5, y: 1.85, z: -1.15}
+  m_LocalPosition: {x: 2.5, y: 3.438, z: -1.15}
   m_LocalScale: {x: 0.65, y: 1.3, z: 0.65}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1749,6 +1750,59 @@ Transform:
   - {fileID: 1099772076}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &757778750
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 757778752}
+  - component: {fileID: 757778751}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &757778751
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 757778750}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f3def0cbf4cdf94184dd6d0143a9ea3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CozyAudioManager
+  sfxSource: {fileID: 0}
+  ambientSource: {fileID: 0}
+  bookPickupClip: {fileID: 8300000, guid: bfb5c141ea75a62449d5ed8e4656bbc6, type: 3}
+  bookPlaceClip: {fileID: 8300000, guid: 00426dcbb612e03479e526c00645c506, type: 3}
+  orderAcceptClip: {fileID: 8300000, guid: da992feda80adba48885d8f2683d27d5, type: 3}
+  tubeDeliverClip: {fileID: 8300000, guid: 5cfb12217e5122440a2d93fcd75b3de9, type: 3}
+  trainAmbientClip: {fileID: 8300000, guid: 0cd90afeec5ce43458ec93e3fe58acf5, type: 3}
+  ambientVolume: 0.11
+  sfxVolume: 0.505
+--- !u!4 &757778752
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 757778750}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.20965, y: 1.00997, z: -0.75}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!21 &778137500
 Material:
   serializedVersion: 8
@@ -2287,6 +2341,7 @@ MonoBehaviour:
   handAnchor: {fileID: 1058229212}
   orderSystem: {fileID: 351222811}
   hudUI: {fileID: 872633201}
+  audioManager: {fileID: 0}
 --- !u!23 &877848359
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -3845,14 +3900,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1405018947}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.6, y: 0.5, z: 0.55}
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: -4.319, y: 0.5, z: -0.041}
   m_LocalScale: {x: 1.5, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 45911844}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!23 &1405018949
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -5479,3 +5534,4 @@ SceneRoots:
   - {fileID: 877848362}
   - {fileID: 872633202}
   - {fileID: 351222812}
+  - {fileID: 757778752}

@@ -21,6 +21,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Transform handAnchor;
     [SerializeField] private OrderSystem orderSystem;
     [SerializeField] private CozyHudUI hudUI;
+    [SerializeField] private CozyAudioManager audioManager;
 
     public BookData HeldBook { get; private set; }
 
@@ -38,6 +39,7 @@ public class PlayerController : MonoBehaviour
         if (playerCamera == null) playerCamera = GetComponentInChildren<Camera>();
         if (playerCamera == null) playerCamera = Camera.main;
         if (hudUI == null) hudUI = FindAnyObjectByType<CozyHudUI>();
+        if (audioManager == null) audioManager = FindAnyObjectByType<CozyAudioManager>();
 
         _yaw = transform.eulerAngles.y;
         _pitch = 0f;
@@ -231,6 +233,7 @@ public class PlayerController : MonoBehaviour
             if (taken != null)
             {
                 PickUpBook(taken);
+                if (audioManager != null) audioManager.PlayBookPickup();
             }
             return;
         }
@@ -240,6 +243,7 @@ public class PlayerController : MonoBehaviour
             if (HeldBook == null && _currentLookSlot.HasBook)
             {
                 PickUpBook(_currentLookSlot.TakeBook());
+                if (audioManager != null) audioManager.PlayBookPickup();
                 _currentLookSlot.SetLookTarget(true, HeldBook != null);
             }
             else if (HeldBook != null && !_currentLookSlot.HasBook)
@@ -248,6 +252,7 @@ public class PlayerController : MonoBehaviour
                 {
                     ClearHeldBookVisual();
                     HeldBook = null;
+                    if (audioManager != null) audioManager.PlayBookPlace();
                     _currentLookSlot.SetLookTarget(true, false);
                 }
             }
